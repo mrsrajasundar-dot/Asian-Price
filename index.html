@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPL Price Calculator</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f7f6; display: flex; justify-content: center; padding: 20px; }
+        .calculator-card { background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 450px; }
+        h2 { text-align: center; color: #2c3e50; margin-bottom: 20px; }
+        .input-group { margin-bottom: 14px; }
+        label { display: block; font-weight: 600; margin-bottom: 5px; color: #34495e; font-size: 14px; }
+        input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; }
+        input:focus { border-color: #3498db; outline: none; }
+        .summary { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 20px; border-left: 4px solid #3498db; }
+        .summary-line { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: #555; }
+        .total-line { font-size: 18px; font-weight: bold; color: #2c3e50; border-top: 2px solid #ddd; padding-top: 10px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="calculator-card">
+    <h2>DPL Price Calculator</h2>
+
+    <div class="input-group">
+        <label for="dpl">DPL Price (₹)</label>
+        <input type="number" id="dpl" value="1000" oninput="calculate()">
+    </div>
+
+    <div class="input-group">
+        <label for="discount">Dealer Discount (%)</label>
+        <input type="number" id="discount" value="10" oninput="calculate()">
+    </div>
+
+    <div class="input-group">
+        <label for="gst">GST Rate (%)</label>
+        <input type="number" id="gst" value="18" oninput="calculate()">
+    </div>
+
+    <div class="input-group">
+        <label for="margin">Margin Rate (%)</label>
+        <input type="number" id="margin" value="15" oninput="calculate()">
+    </div>
+
+    <div class="input-group">
+        <label for="stainer">Stainer Cost (₹)</label>
+        <input type="number" id="stainer" value="50" oninput="calculate()">
+    </div>
+
+    <div class="summary">
+        <div class="summary-line"><span>After Discount:</span> <span id="afterDiscount">₹0.00</span></div>
+        <div class="summary-line"><span>After GST:</span> <span id="afterGST">₹0.00</span></div>
+        <div class="summary-line"><span>After Margin:</span> <span id="afterMargin">₹0.00</span></div>
+        <div class="summary-line"><span>Stainer Cost:</span> <span id="stainerDisp">₹0.00</span></div>
+        <div class="summary-line total-line"><span>Total Price:</span> <span id="total">₹0.00</span></div>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        const dpl = parseFloat(document.getElementById('dpl').value) || 0;
+        const discountPct = parseFloat(document.getElementById('discount').value) || 0;
+        const gstPct = parseFloat(document.getElementById('gst').value) || 0;
+        const marginPct = parseFloat(document.getElementById('margin').value) || 0;
+        const stainerCost = parseFloat(document.getElementById('stainer').value) || 0;
+
+        const afterDiscount = dpl - (dpl * (discountPct / 100));
+        const afterGST = afterDiscount + (afterDiscount * (gstPct / 100));
+        const afterMargin = afterGST + (afterGST * (marginPct / 100));
+        const total = afterMargin + stainerCost;
+
+        document.getElementById('afterDiscount').innerText = '₹' + afterDiscount.toFixed(2);
+        document.getElementById('afterGST').innerText = '₹' + afterGST.toFixed(2);
+        document.getElementById('afterMargin').innerText = '₹' + afterMargin.toFixed(2);
+        document.getElementById('stainerDisp').innerText = '₹' + stainerCost.toFixed(2);
+        document.getElementById('total').innerText = '₹' + total.toFixed(2);
+    }
+
+    calculate();
+</script>
+
+</body>
+</html>
